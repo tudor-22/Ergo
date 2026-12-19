@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --font-display: var(--font-sans);
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  /* Ergo light theme: cool blue-teal neutrals. */
+  --stage: #ffffff;
+  --theme: #0d0d0d;
+  --ink: #0d0d0d;
+  --ink-soft: #5d5d5d;
+  --ink-rgb: 13 13 13;
+  --surface-rgb: 255 255 255;
+  --bb-bg: #ffffff;
+  --bb-sidebar: #f3f3f3;
+  --bb-surface: #ffffff;
+  --bb-surface-muted: #f0f0f0;
+  --bb-border: #e5e5e5;
+  --bb-accent: #0d0d0d;
+  --bb-accent-soft: #eeeeee;
+  --accent-ink: #353535;
+  --danger-ink: #a12d2d;
+  --app-surface: #ffffff;
+  --app-surface-raised: #ffffff;
+  --app-surface-subtle: #fafafa;
+  --app-surface-muted: #f0f0f0;
+  --app-control: #f3f3f3;
+  --app-control-active: #e8e8e8;
+  --app-line: #e8e8e8;
+  --app-line-strong: #d4d4d4;
+  --app-border-soft: rgba(13, 13, 13, 0.08);
+  --app-hover: rgba(13, 13, 13, 0.06);
+  --app-overlay: rgba(255, 255, 255, 0.72);
+  --app-bg-translucent: rgba(255, 255, 255, 0.92);
+  --app-shadow: rgba(0, 0, 0, 0.16);
+  --app-send-bg: #0d0d0d;
+  --app-send-ink: #ffffff;
+  --app-user-bubble: #f0f0f0;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --radius-pill: 999px;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --stage: #181818;
+  --theme: #f5f5f5;
+  --ink: #f5f5f5;
+  --ink-soft: #a6a6a6;
+  --bb-bg: #181818;
+  --bb-sidebar: #202124;
+  --bb-surface: #242424;
+  --bb-surface-muted: #252525;
+  --bb-border: #313131;
+  --bb-accent: #f5f5f5;
+  --bb-accent-soft: #2d2d2d;
+  --app-surface: #242424;
+  --app-surface-raised: #242424;
+  --app-surface-subtle: #181818;
+  --app-surface-muted: #303030;
+  --app-control: #1c1c1c;
+  --app-control-active: #303030;
+  --app-border-soft: rgba(255, 255, 255, 0.11);
+  --app-hover: rgba(255, 255, 255, 0.075);
+  --app-overlay: rgba(8, 8, 8, 0.72);
+  --app-bg-translucent: rgba(24, 24, 24, 0.92);
+  --app-shadow: rgba(0, 0, 0, 0.42);
+  --app-send-bg: #f5f5f5;
+  --app-send-ink: #000000;
+  --app-user-bubble: #303030;
+  --ink-rgb: 237 237 237;
+  --surface-rgb: 32 32 32;
+  --accent-ink: #f5f5f5;
+  --danger-ink: #ff9a9a;
+  --app-line: #313131;
+  --app-line-strong: #4a4a4a;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-inter);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html[data-theme="dark"] body {
+  background: #181818;
+  color: var(--ink);
+}
+
+html[data-theme="dark"] ::selection {
+  background: #f5f5f5;
+  color: #000000;
+}
+
+body {
+  background: var(--stage);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}

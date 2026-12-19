@@ -1,0 +1,519 @@
+.ew {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--stage);
+  color: var(--ink);
+  --ew-rail: #f5f5f5;
+  --ew-row: 36px;
+  --ew-round: 10px;
+  --ew-line: #e5e5e5;
+  font-size: 14px;
+}
+html[data-theme="dark"] .ew {
+  --ew-rail: #22252a;
+  --ew-line: #383838;
+}
+.ew[data-motion="true"] * {
+  animation: none !important;
+  transition: none !important;
+}
+.ew[data-contrast="true"] {
+  --ink-soft: var(--ink);
+  --ew-line: var(--ink);
+  --bb-border: var(--ink);
+}
+.ew :focus-visible {
+  outline: 2px solid var(--ew-accent);
+  outline-offset: -2px;
+}
+.ew-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+.ew-center > p {
+  margin: auto;
+  color: var(--ink-soft);
+}
+.ew :is(.ew-nav, .ew-top, .ew-panel, .ew-dialog) {
+  font-size: calc(14px * var(--ew-size));
+  line-height: 1.42;
+}
+.ew :is(.ew-nav, .ew-top, .ew-panel, .ew-dialog) :is(svg) {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+  flex: none;
+}
+.ew :is(.ew-nav, .ew-top, .ew-panel, .ew-dialog) :is(button, a, .ew-import) {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+  padding: 7px 10px;
+  min-height: var(--ew-row);
+  border-radius: var(--ew-round);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+.ew
+  :is(.ew-nav, .ew-top, .ew-panel, .ew-dialog)
+  :is(button, a, .ew-import):hover:not(:disabled),
+.ew-row:hover {
+  background: var(--app-hover);
+}
+.ew :is(.ew-nav, .ew-top, .ew-panel, .ew-dialog) button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.ew-row[data-active="true"],
+.ew :is(.ew-top, .ew-dialog) button[aria-pressed="true"] {
+  background: rgb(var(--ink-rgb) / 0.095);
+}
+.ew-nav,
+.ew-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 10px;
+  width: 256px;
+  background: var(--ew-rail);
+  border-right: 1px solid var(--ew-line);
+  flex: none;
+}
+.ew-nav > header,
+.ew-top,
+.ew-panel > header,
+.ew-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 54px;
+  flex: none;
+  -webkit-app-region: drag;
+}
+.ew-nav > header {
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  font-size: 20px;
+  padding-left: 10px;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+.ew-brand {
+  width: 25px;
+  height: 25px;
+  background: center/contain no-repeat url("/media/brand/ergo-black.png");
+}
+html[data-theme="dark"] .ew-brand {
+  background-image: url("/media/brand/ergo-white.png");
+}
+html[data-shell="desktop"] .ew-nav > header {
+  margin-top: 40px;
+}
+html[data-shell="desktop"] .ew[data-rail="false"] .ew-top {
+  padding-left: 84px;
+}
+.ew :is(.ew-nav, .ew-panel, .ew-top) > div:empty,
+.ew :is(.ew-nav, .ew-panel) > header > div,
+.ew-top > div {
+  flex: 1;
+}
+.ew-nav section {
+  flex: 1;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.ew-nav section > button {
+  width: 100%;
+}
+.ew-nav kbd {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 12px;
+}
+.ew-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding-left: 10px;
+  margin: 20px 0 2px;
+}
+.ew .ew-label button svg {
+  width: 16px;
+}
+.ew-row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--ew-round);
+}
+.ew .ew-row button:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.ew .ew-row button:first-child:hover:not(:disabled) {
+  background: transparent;
+}
+.ew-row button span,
+.ew-title span,
+.ew-panel nav span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ew .ew-row button + button {
+  opacity: 0;
+  padding: 6px;
+}
+.ew-row:is(:focus-within, :hover, [data-active="true"]) button + button,
+.ew .ew-project button + button {
+  opacity: 1;
+  color: var(--ink-soft);
+}
+.ew .ew-nested button:first-child {
+  padding-left: 36px;
+}
+.ew .ew-account {
+  margin-top: 8px;
+  font-weight: 500;
+}
+.ew-avatar {
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--stage);
+  border-radius: 100%;
+  width: 27px;
+  height: 27px;
+  font-size: 13px;
+}
+.ew-account svg,
+.ew-dialog button > svg:last-child:not(:first-child) {
+  margin-left: auto;
+  color: var(--ink-soft);
+}
+.ew-top {
+  padding: 0 12px;
+  font-weight: 500;
+  gap: 2px;
+}
+.ew .ew-top button {
+  padding: 7px 8px;
+  min-width: 0;
+  gap: 6px;
+  font-size: 0.96em;
+}
+.ew .ew-top .ew-title {
+  flex-shrink: 1;
+}
+.ew .ew-title svg,
+.ew .ew-top > svg {
+  width: 14px;
+  color: var(--ink-soft);
+}
+.ew-shade {
+  display: none;
+}
+.ew-panel {
+  width: clamp(324px, 31vw, 660px);
+  overflow: auto;
+  padding: 0 14px 16px;
+  gap: 4px;
+  background: var(--stage);
+  border: 0;
+  border-left: 1px solid var(--ew-line);
+  scrollbar-width: thin;
+}
+.ew-panel header {
+  position: sticky;
+  top: 0;
+  background: var(--stage);
+  z-index: 1;
+}
+.ew-panel header select {
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+  background: var(--stage);
+  padding: 4px;
+  -webkit-app-region: no-drag;
+}
+.ew-panel pre,
+.ew-editor {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.ew-editor,
+.ew-console {
+  flex: 1;
+  min-height: 220px;
+  padding: 10px;
+  background: var(--app-surface-subtle);
+  resize: none;
+  border-radius: 12px;
+}
+.ew-console {
+  background: #181818;
+  overflow: hidden;
+}
+.ew-panel [data-diff="+"] {
+  color: #29965b;
+  background: #279a5012;
+}
+.ew-panel [data-diff="-"] {
+  color: var(--danger-ink);
+  background: #d8313112;
+}
+.ew-panel img {
+  max-width: 100%;
+  border-radius: 14px;
+}
+.ew-panel h3,
+.ew-dialog h3 {
+  margin: 20px 8px 6px;
+  font-weight: 550;
+}
+.ew-dialog {
+  margin: auto;
+  padding: 0;
+  border-radius: 20px;
+  background: var(--app-surface);
+  color: var(--ink);
+  border: 1px solid var(--app-line);
+  width: min(480px, 94vw);
+  max-height: 85dvh;
+  box-shadow: 0 12px 56px var(--app-shadow);
+  scrollbar-width: thin;
+}
+.ew-dialog::backdrop {
+  background: #0005;
+}
+.ew-dialog > div {
+  padding: 8px 16px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.ew .ew-dialog header {
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--app-surface);
+  z-index: 1;
+  -webkit-app-region: no-drag;
+}
+.ew-dialog h2 {
+  font-weight: 600;
+  font-size: 17px;
+  padding-left: 10px;
+  letter-spacing: -0.025em;
+}
+.ew :is(.ew-panel, .ew-dialog) :is(footer, nav) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ew :is(.ew-panel, .ew-dialog) footer {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+.ew :is(.ew-panel, .ew-dialog) p {
+  font-size: 0.93em;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+  padding: 4px 10px;
+}
+.ew :is(.ew-panel, .ew-dialog) label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+  margin: 12px 4px;
+  font-size: 0.94em;
+}
+.ew
+  :is(.ew-panel, .ew-dialog)
+  :is(
+    input:not([type="checkbox"], [type="color"]),
+    textarea:not(.ew-editor),
+    select:not(header select)
+  ) {
+  width: 100%;
+  min-width: 0;
+  background: var(--app-control);
+  padding: 9px 12px;
+  border: 1px solid var(--ew-line);
+  border-radius: 12px;
+  font-weight: 400;
+  font-family: inherit;
+  font-size: 14px;
+}
+.ew .ew-dialog .ew-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 6px;
+}
+.ew .ew-check input {
+  accent-color: var(--ew-accent);
+  width: 20px;
+  height: 20px;
+}
+.ew .ew-dialog .ew-import {
+  position: relative;
+  overflow: hidden;
+}
+.ew .ew-dialog .ew-import input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ew .ew-dialog .ew-import:focus-within {
+  outline: 2px solid var(--ew-accent);
+}
+.ew :is(.ew-panel, .ew-dialog) button.ew-primary {
+  background: var(--ink);
+  color: var(--stage);
+  padding-inline: 16px;
+  border-radius: 22px;
+}
+.ew .ew-dialog button.ew-danger {
+  background: #b62929;
+  color: white;
+}
+.ew
+  :is(.ew-panel, .ew-dialog)
+  button:is(.ew-danger, .ew-primary):hover:not(:disabled) {
+  background: var(--ink-soft);
+  color: var(--stage);
+}
+.ew-error {
+  color: var(--danger-ink);
+  padding: 10px 16px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ew-error button {
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 12px;
+}
+@media (max-width: 1100px) {
+  .ew-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(100%, 480px);
+    z-index: 8;
+    box-shadow: -10px 0 50px #0002;
+  }
+}
+@media (max-width: 800px) {
+  .ew-nav {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 11;
+    width: min(310px, 86vw);
+  }
+  .ew-shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: #0005;
+    z-index: 10;
+  }
+  .ew .ew-top button:first-child + button:not(.ew-title),
+  .ew-top > svg {
+    display: none;
+  }
+}
+@media (hover: none) {
+  .ew .ew-row button + button {
+    opacity: 1;
+  }
+  .ew {
+    --ew-row: 44px;
+  }
+}
+
+.ew .ew-account {gap:9px;min-height:46px;width:100%;font-size:13px}
+.ew-avatar {flex:none;overflow:hidden}
+.ew-avatar img {width:100%;height:100%;object-fit:cover}
+.ew-identity {display:grid;min-width:0;line-height:1.3;gap:1px;overflow-wrap:anywhere}
+.ew-identity small {font-weight:400;font-size:11px;color:var(--ink-soft)}
+.ew .ew-account svg {width:15px}
+.ew .ew-user-menu {
+ inset:auto auto 60px 8px;
+ margin:0;
+ width:min(240px,calc(100vw - 16px));
+ border-radius:16px;
+ background:var(--app-surface);
+ border:1px solid var(--app-border-soft);
+ box-shadow:0 6px 25px #0002;
+ font-size:13px;
+}
+html[data-theme="dark"] .ew .ew-user-menu {background:#2b2b2b}
+.ew-user-menu::backdrop {background:transparent}
+.ew-user-menu>div {padding:6px;gap:0}
+.ew .ew-user-menu button {min-height:34px;gap:8px;padding:7px 10px}
+.ew .ew-user-menu button:first-child {padding-block:10px}
+.ew .ew-user-menu button svg {width:16px;height:16px}
+.ew-user-menu hr {margin:5px 8px;border-color:var(--app-line-strong)}
+.ew .ew-user-menu button:focus:not(:focus-visible){outline:none}
+.ew .ew-panel {gap:6px;font-size:calc(13px * var(--ew-size));padding-inline:18px}
+.ew .ew-panel h3 {font-size:13px;letter-spacing:0;font-weight:500;margin-top:16px;color:var(--ink-soft)}
+.ew .ew-panel nav {gap:6px}
+.ew .ew-dialog:not(.ew-user-menu) {border-radius:18px;box-shadow:0 12px 44px var(--app-shadow)}
+.ew .ew-dialog:not(.ew-user-menu) h2 {font-size:16px;font-weight:500}
+.ew .ew-dialog:not(.ew-user-menu) button {font-size:13px}
+.ew .ew-dialog:not(.ew-user-menu) header button {border-radius:50%}
+
+.ew .ew-browser {width:clamp(390px,52vw,calc(100% - 385px));padding:0;gap:0;overflow:hidden;background:var(--stage)}
+.ew .ew-browser header,.ew-browser form,.ew-browser footer {
+ display:flex;align-items:center;min-height:42px;gap:2px;padding:4px 10px;
+ border-bottom:1px solid var(--ew-line);font-size:12px;flex:none;
+}
+.ew-browser header>span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;margin-left:5px}
+.ew .ew-browser button {padding:6px;min-height:28px}
+.ew .ew-browser svg {width:15px;height:15px}
+.ew .ew-browser input {min-width:0;flex:1;border:none;border-radius:9px;background:var(--app-surface-muted);font:inherit;padding:6px 10px;margin:0 4px}
+.ew-browser-page {flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--app-surface-subtle)}
+.ew .ew-browser-page img {display:block;object-fit:contain;max-width:100%;max-height:100%;width:auto;height:auto;cursor:crosshair;touch-action:none;border-radius:0}
+.ew-browser-page>div {max-width:275px;text-align:center}
+.ew .ew-browser-page>div svg {margin:auto;width:26px;height:26px;color:var(--ink-soft)}
+.ew .ew-browser-page h3 {color:var(--ink);font-size:15px}
+.ew .ew-browser footer {justify-content:space-between;border-top:1px solid var(--ew-line);color:var(--ink-soft)}
+.ew .ew-browser pre {max-height:25vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px}
+.ew .ew-browser [role=alert] {color:var(--danger-ink);padding:8px}
+@media(max-width:1100px){.ew .ew-browser{width:min(680px,95vw)}}
+.ew .ew-browser .ew-ask-page { background:var(--app-control-active); color:var(--ink); border-radius:99px; padding-inline:12px; }
+.ew .ew-browser .ew-ask-page:hover { background:var(--ink); color:var(--stage); }
+.ew .ew-browser footer { flex-wrap:wrap; }
+@media(max-width:520px){.ew .ew-browser footer>span{display:none}}
+
+.ew .ew-browser[data-expanded="true"] {position:fixed;inset:0;z-index:10;width:100%;height:100dvh}
+.ew .ew-browser header button[aria-pressed=true],.ew .ew-diag-tabs button[aria-pressed=true] {background:var(--app-control-active);color:var(--ink)}
+.ew-browser-page {width:100%;contain:size}
+.ew-file-diagnostics,.ew-diagnostics {overflow:auto;overflow-wrap:anywhere;font-size:12px;line-height:1.5;padding:8px 12px;background:var(--app-surface-subtle);border-top:1px solid var(--ew-line)}
+.ew-file-diagnostics {white-space:pre-wrap;max-height:24vh;flex:none}
+.ew-diagnostics {height:min(35dvh,340px);flex:none;padding-top:0}
+.ew-diag-tabs,.ew-diag-tools,.ew-scores {display:flex;align-items:center;gap:5px;padding:6px 0;flex-wrap:wrap}
+.ew-diag-tabs {position:sticky;top:0;background:var(--app-surface-subtle);border-bottom:1px solid var(--ew-line);color:var(--ink-soft)}
+.ew-diagnostics p {padding-block:4px}
+.ew-diagnostics summary {cursor:pointer;display:flex;gap:10px;padding-block:6px;border-bottom:1px solid var(--ew-line)}
+.ew-diagnostics summary span {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ew-scores span {padding:5px 9px;background:var(--app-control-active);border-radius:9px;text-transform:capitalize}
+.ew-scores b {font-size:15px}
+@media(max-width:700px){.ew .ew-browser{width:100vw}.ew .ew-browser header>span{flex:1}}

@@ -1,0 +1,18 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  esbuild: true
+  electron: true
+  node-pty: true
+  "@embedded-postgres/darwin-arm64": false
+  "@embedded-postgres/linux-x64": false
+  "@embedded-postgres/linux-arm64": false
+  "@embedded-postgres/windows-x64": false
+  electron-winstaller: false
+  sharp: false
+  unrs-resolver: false
+
+minimumReleaseAgeExclude:
+  - lighthouse@13.9.1
